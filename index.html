@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador de Inventario (Google Sheets)</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>App Logística con Gráficos y Alertas</h1>
+
+        <section class="kpi-section">
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <span class="kpi-title">Valor del Inventario ($)</span>
+                    <span class="kpi-value" id="kpiValorTotal">Cargando...</span>
+                </div>
+
+                <div class="kpi-card">
+                    <span class="kpi-title">Unidades Totales</span>
+                    <span class="kpi-value" id="kpiTotalUnidades">0</span>
+                </div>
+
+                <div class="kpi-card" style="border-left-color: #ffc107;">
+                    <span class="kpi-title">Alertas Activas</span>
+                    <span class="kpi-value" id="kpiAlertas" style="color: #d39e00;">0</span>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+                <section class="add-product-section">
+            <h2>1. Registro de Productos 📦</h2>
+            <form id="nuevoProductoForm">
+                <div class="form-group">
+                    <label>Nombre del Producto:</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Zapatillas Nike Air">
+                </div>
+                <div class="row">
+                    <div class="col-half">
+                        <label>Precio ($):</label>
+                        <input type="number" id="precio" required placeholder="0.00" step="0.01">
+                    </div>
+                    <div class="col-half">
+                        <label>Stock Inicial:</label>
+                        <input type="number" id="stock" required placeholder="0">
+                    </div>
+                </div>
+                <button type="submit" class="btn-save">Guardar Nuevo Producto</button>
+            </form>
+        </section>
+        <hr>
+
+        <section class="movement-section">
+            <h2>2. Registro de Movimientos 📦</h2>
+            <form id="movimientoForm">
+                <div class="row">
+                    <div class="col-half">
+                        <label>Producto:</label>
+                        <select id="productoSelect" required>
+                            <option value="">Cargando lista...</option>
+                        </select>
+                    </div>
+                    <div class="col-half">
+                        <label>Cantidad:</label>
+                        <input type="number" id="cantidadMovimiento" placeholder="Ej. 5" required min="1">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Movimiento:</label>
+                    <select id="tipoMovimiento" required>
+                        <option value="" disabled selected>Seleccione...</option>
+                        <option value="entrada">Entrada (Compra/Devolución)</option>
+                        <option value="salida">Salida (Venta/Merma)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-move">Registrar Movimiento</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section class="product-list-section">
+            <h2>3. Alertas Inteligentes de Inventario 🔔</h2>
+            
+            <div id="alertContainer" class="alert-box" style="display: none;">
+                <h4>⚠️ Atención: Stock Crítico (Menos de 30)</h4>
+                <ul id="listaAlertas"></ul>
+            </div>
+            <div id="noAlertsMsg" class="success-box" style="display: none;">
+                ✅ Todo el inventario está en niveles óptimos.
+            </div>
+
+            <br>
+
+            <h2>4. Productos Registrados</h2>
+            <button onclick="cargarProductos()" class="btn-refresh">🔄 Actualizar Datos</button>
+            
+            <div class="table-container">
+                <table id="productosTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Precio Unit.</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="4">Conectando con Google Sheets...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
